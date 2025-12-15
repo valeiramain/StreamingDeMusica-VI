@@ -10,7 +10,6 @@ const Menu = () => {
                     <span>Beat<span className="accent">Box</span></span>
                 </div>
 
-                    {/* <a className="navbar-brand fs-3  text-warning" href="#"><i className="bi bi-file-music" ></i>BeatBox</a> */}
                     <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                         <span className="navbar-toggler-icon"></span>
                     </button>
