@@ -19,3 +19,10 @@
   color: #ffc107;
 }
 /* ------------------ */
+
+
+/* imagenes carrousel de inicio */
+.carousel-img {
+  height: 300px;
+  object-fit: cover;
+}

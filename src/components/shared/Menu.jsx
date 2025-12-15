@@ -28,7 +28,7 @@ const Menu = () => {
                                 <a className="nav-link" href="#">Logout</a>
                             </li>
                         </ul>
-                        <form className="d-flex" role="search">
+                        <form className="d-flex justify-content-end" role="search">
                             <input className="form-control me-2 border-warning" type="search" placeholder="Artista, Album, Canción, ..." aria-label="Search" />
                             <button className="btn btn-outline-warning" type="submit"><i className="bi bi-search text-warning"></i></button>
                         </form>
