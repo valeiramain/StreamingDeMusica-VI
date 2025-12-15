@@ -26,3 +26,9 @@
   height: 300px;
   object-fit: cover;
 }
+
+.img.circular{
+  width: 100px;
+  height: 100px;
+  object-fit: cover ;
+}

@@ -1,10 +1,13 @@
-import {Carousel, Row, Col, Card} from 'react-bootstrap';
+import { Carousel, Row, Col, Card } from 'react-bootstrap';
 import CarouselImage1 from '../../assets/imgInicio/pexels-jadson-thomas-164235-542553.jpg'
 import CarouselImage2 from '../../assets/imgInicio/pexels-pixabay-164743.jpg';
 import CarouselImage3 from '../../assets/imgInicio/pexels-pixabay-258283.jpg';
 
 
 const Inicio = () => {
+
+    const images = [CarouselImage1, CarouselImage2, CarouselImage3,CarouselImage1, CarouselImage2];
+
     return (
         <>
             <section className='mb-4'>
@@ -47,14 +50,14 @@ const Inicio = () => {
                 </Carousel>
             </section>
 
-            {/* Grilla de cantantes */}
+            {/* Grilla Canciones en tendencia */}
             <section className='container mb-4'>
-                <h2 className='text-warning'>Canciones en Tendencia</h2>
+                <h2 className='text-warning'>Artistas Populares</h2>
                 <Row xs={2} md={5} className="g-4">
                     {Array.from({ length: 5 }).map((_, idx) => (
                         <Col key={idx}>
                             <Card>
-                                <Card.Img variant="top" src={CarouselImage1} />
+                                <Card.Img variant="top" src={CarouselImage1}  />
                                 <Card.Body>
                                     <Card.Title>Card title</Card.Title>
                                     <Card.Text>
@@ -65,8 +68,30 @@ const Inicio = () => {
                         </Col>
                     ))}
                 </Row>
-
             </section>
+            
+            {/* Grilla de imagenes circulares de cantantes */}
+            <section className='container mb-4'>
+                <h2 className='text-warning'>Canciones en Tendencia</h2>
+                <Row xs={2} md={5} className="g-4">
+                    {images.map((img, idx) => (
+                        <Col key={idx}>
+                            <Card className="text-center border-0">
+                                <Card.Img
+                                    variant="top"
+                                    src={img}
+                                    className="rounded-circle mx-auto d-block img.circular"
+                                />
+                                <Card.Body>
+                                    <Card.Title>Card title</Card.Title>
+                                </Card.Body>
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+            </section>
+
+            
         </>
     );
 }
