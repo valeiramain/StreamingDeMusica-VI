@@ -1,10 +1,11 @@
-import React from 'react';
+
 
 const Footer = () => {
     return (
-        <div>
-            <h1>Footer</h1>
-        </div>
+        <footer className="bg-warning text-dark">
+            <h1>todos los derechos
+            </h1>
+        </footer>
     );
 };
 
