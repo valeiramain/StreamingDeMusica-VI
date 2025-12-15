@@ -7,7 +7,6 @@ function App() {
   return (
     <>
       <Menu></Menu>
-      <h1>Pagina Principal</h1>
       <Inicio></Inicio>
       <Footer></Footer>
     </>
