@@ -1,0 +1,21 @@
+/* logo navbar */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.logo i {
+  font-size: 45px;
+  color: #ffc107;
+}
+
+.logo .accent {
+  color: #ffc107;
+}
+/* ------------------ */
