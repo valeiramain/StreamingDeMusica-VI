@@ -1,12 +1,13 @@
 import { Carousel, Row, Col, Card } from 'react-bootstrap';
-import CarouselImage1 from '../../assets/imgInicio/pexels-jadson-thomas-164235-542553.jpg'
-import CarouselImage2 from '../../assets/imgInicio/pexels-pixabay-164743.jpg';
-import CarouselImage3 from '../../assets/imgInicio/pexels-pixabay-258283.jpg';
+import CarouselImage1 from '../../assets/imgInicio/pexels-caricatte-2231754.jpg'
+import CarouselImage2 from '../../assets/imgInicio/pexels-pixabay-210887.jpg';
+import CarouselImage3 from '../../assets/imgInicio/pexels-rdne-7502184.jpg';
+import CarouselImage4 from '../../assets/imgInicio/pexels-whitegold4tography-2345342.jpg';
 
 
 const Inicio = () => {
 
-    const images = [CarouselImage1, CarouselImage2, CarouselImage3,CarouselImage1, CarouselImage2];
+    const images = [CarouselImage1, CarouselImage2, CarouselImage3, CarouselImage1, CarouselImage2];
 
     return (
         <>
@@ -47,17 +48,31 @@ const Inicio = () => {
                             </p>
                         </Carousel.Caption>
                     </Carousel.Item>
+                    <Carousel.Item interval={3000}>
+                        <img
+                            className="d-block w-100 carousel-img"
+                            src={CarouselImage4}
+                            alt="First slide"
+                        />
+                        <Carousel.Caption className='text-light'>
+                            <h3>Forth slide label</h3>
+                            <p>
+                                Praesent commodo cursus magna, vel scelerisque nisl consectetur.
+                            </p>
+                        </Carousel.Caption>
+                    </Carousel.Item>
                 </Carousel>
             </section>
 
             {/* Grilla Canciones en tendencia */}
             <section className='container mb-4'>
-                <h2 className='text-warning'>Artistas Populares</h2>
+                <h2 className='text-warning'>Canciones en Tendencia</h2>
+
                 <Row xs={2} md={5} className="g-4">
                     {Array.from({ length: 5 }).map((_, idx) => (
                         <Col key={idx}>
                             <Card>
-                                <Card.Img variant="top" src={CarouselImage1}  />
+                                <Card.Img variant="top" src={CarouselImage4} />
                                 <Card.Body>
                                     <Card.Title>Card title</Card.Title>
                                     <Card.Text>
@@ -69,10 +84,10 @@ const Inicio = () => {
                     ))}
                 </Row>
             </section>
-            
-            {/* Grilla de imagenes circulares de cantantes */}
+
+            {/* Grilla de imagenes circulares de Artistas Populares */}
             <section className='container mb-4'>
-                <h2 className='text-warning'>Canciones en Tendencia</h2>
+                <h2 className='text-warning'>Artistas Populares</h2>
                 <Row xs={2} md={5} className="g-4">
                     {images.map((img, idx) => (
                         <Col key={idx}>
@@ -80,7 +95,7 @@ const Inicio = () => {
                                 <Card.Img
                                     variant="top"
                                     src={img}
-                                    className="rounded-circle mx-auto d-block img.circular"
+                                    className="img-circular mx-auto d-block"
                                 />
                                 <Card.Body>
                                     <Card.Title>Card title</Card.Title>
@@ -91,7 +106,7 @@ const Inicio = () => {
                 </Row>
             </section>
 
-            
+
         </>
     );
 }
