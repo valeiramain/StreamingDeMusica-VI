@@ -3,7 +3,7 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import imgLogin from '../../assets/login/pexels-cottonbro-5474301.jpg'
+import imgLogin from '../../assets/login/pexels-vojtech-okenka-127162-392018.jpg'
 
 const Login = () => {
     return (

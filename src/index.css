@@ -40,4 +40,21 @@
 .shadow-yellow {
     box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
     border-radius: 8px;
+    width: 100%;
 }
+
+
+/* md (≥768px) */
+@media (min-width: 768px) {
+  .imgLogin {
+    width: 120%;
+  }
+}
+
+/* lg (≥992px) */
+@media (min-width: 992px) {
+  .imgLogin {
+    width: 140%;
+  }
+}
+
