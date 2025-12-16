@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 40px;
   letter-spacing: 2px;
   color: #ffffff;
@@ -20,7 +20,6 @@
 }
 /* ------------------ */
 
-
 /* imagenes carrousel de inicio */
 .carousel-img {
   height: 300px;
@@ -32,4 +31,13 @@
   height: 100px;
   object-fit: cover;
   border-radius: 50%;
+}
+
+.imgLogin {
+  height: 300px;
+  object-fit: contain;
+}
+.shadow-yellow {
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+    border-radius: 8px;
 }
