@@ -32,13 +32,13 @@ const Footer = () => {
                         </ul>
                     </div>
                     <div className="col">
-                        <strong>Planes Spotify</strong>
+                        <strong>Planes BeatBox</strong>
                         <ul className="list-unstyled">
                             <li>Premiun Individual</li>
                             <li>Premiun Dúo</li>
                             <li>Premiun Familiar</li>
                             <li>Premiun para estudiantes</li>
-                            <li>Spotify Free</li>
+                            <li>BeatBox Free</li>
                         </ul>
                     </div>
                     <div className="col">

@@ -10,6 +10,7 @@ import FormularioCancion from './components/Pages/FormularioCancion'
 import Error404 from './components/Pages/Error404'
 
 import './App.css'
+import CatalogoCanciones from './components/Pages/CatalogoCanciones'
 
 function App() {
   return (
@@ -19,8 +20,10 @@ function App() {
 
       {/* listado de rutas */}
       <Routes>
+
         {/* Ruta principal */}
         <Route path='/' element={<Inicio></Inicio>} />
+        <Route path='/canciones' element={<CatalogoCanciones></CatalogoCanciones>} />
         <Route path='/login' element={<Login></Login>} />
 
         <Route path='/administrador' element={<Administrador></Administrador>} />
