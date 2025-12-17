@@ -1,6 +1,6 @@
 
 import Button from 'react-bootstrap/Button';
-import {Form,InputGroup} from 'react-bootstrap';
+import { Form, InputGroup } from 'react-bootstrap';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import imgLogin from '../../assets/login/pexels-vojtech-okenka-127162-392018.jpg'
@@ -9,8 +9,8 @@ import { Navigate, useNavigate } from 'react-router';
 import Swal from 'sweetalert2'
 import { useState } from 'react';
 
-const Login = () => {
-    const { register, handleSubmit, formState: { errors } } = useForm();
+const Login = ({ setUsuarioLogueado }) => {
+    const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
     const [showPassword, setShowPassword] = useState(false); // mostrar/ocultar password
     const navegacion = useNavigate()
@@ -18,7 +18,7 @@ const Login = () => {
     const onSubmit = (data) => {
         if ((data.emailLogin === import.meta.env.VITE_EMAIL) && (data.passwordLogin === import.meta.env.VITE_PASSWORD)) {
             // actualizat el state de la sesion del usuario
-
+            setUsuarioLogueado(true)
             //mostrar cartel de bienvenido
             Swal.fire({
                 title: "Bienvenido Administrador!",
@@ -34,6 +34,7 @@ const Login = () => {
                 text: "Credenciales incorrectas!",
                 icon: "error"
             });
+            reset()
         }
 
     }

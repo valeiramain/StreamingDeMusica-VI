@@ -8,15 +8,24 @@ import Login from './components/Pages/Login'
 import Administrador from './components/Pages/Administrador'
 import FormularioCancion from './components/Pages/FormularioCancion'
 import Error404 from './components/Pages/Error404'
-
-import './App.css'
 import CatalogoCanciones from './components/Pages/CatalogoCanciones'
+import { useState,useEffect } from 'react'
+import './App.css'
 
 function App() {
+  //login del usuario
+  const usuarioSessionStorage = JSON.parse(sessionStorage.getItem('usuarioKey')) || false
+  const [usuarioLogueado, setUsuarioLogueado] = useState(usuarioSessionStorage)
+
+   useEffect(() => {
+    // cuando cambia el login guardar el dato 
+    sessionStorage.setItem('usuarioKey', JSON.stringify(usuarioLogueado))
+  }, [usuarioLogueado])
+
   return (
     // administrador de rutas
     <BrowserRouter>
-      <Menu></Menu>
+      <Menu usuarioLogueado={usuarioLogueado} setUsuarioLogueado={setUsuarioLogueado}></Menu>
 
       {/* listado de rutas */}
       <Routes>
@@ -24,9 +33,9 @@ function App() {
         {/* Ruta principal */}
         <Route path='/' element={<Inicio></Inicio>} />
         <Route path='/canciones' element={<CatalogoCanciones></CatalogoCanciones>} />
-        <Route path='/login' element={<Login></Login>} />
+        <Route path='/login' element={<Login setUsuarioLogueado={setUsuarioLogueado}></Login>} />
 
-        <Route path='/administrador' element={<Administrador></Administrador>} />
+        <Route path='/administrador' element={<Administrador usuarioLogueado={usuarioLogueado}></Administrador>} />
         <Route path='/administrador/crear' element={<FormularioCancion></FormularioCancion>} />
         <Route path='/administrador/editar' element={<FormularioCancion></FormularioCancion>} />
 
