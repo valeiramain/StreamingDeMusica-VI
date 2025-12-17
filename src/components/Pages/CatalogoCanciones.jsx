@@ -11,8 +11,6 @@ const CatalogoCanciones = () => {
 
     return (
         <main>
-           
-
             {/* Grilla Canciones en tendencia */}
             <section className='container mb-4'>
                 <h2 className='text-warning mb-3'>Canciones en Tendencia</h2>
@@ -40,7 +38,7 @@ const CatalogoCanciones = () => {
                 <Row xs={2} md={5} className="g-4">
                     {images.map((img, idx) => (
                         <Col key={idx}>
-                            <Card className="text-center border-0">
+                            <Card className="text-center border-0 shadow-light">
                                 <Card.Img
                                     variant="top"
                                     src={img}

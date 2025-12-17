@@ -54,7 +54,13 @@
     width: 100%;
 }
 
+.shadow-light {
+    box-shadow: 0 0 15px rgba(240, 235, 217, 0.5);
+    border-radius: 8px;
+    width: 100%;
+}
 
+/* ==== MEDIAS QUERIES =====*/
 /* md (≥768px) */
 @media (min-width: 768px) {
   .imgLogin {
