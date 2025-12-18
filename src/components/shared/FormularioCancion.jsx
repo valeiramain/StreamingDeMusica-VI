@@ -269,7 +269,7 @@ const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
                             <Form.Label>URL Imágen portada:</Form.Label>
 
                             <Form.Control
-                                type="file"
+                                type="url"
                                 placeholder="http://ejemplo.com/imagen.jpg"
                                 accept="image/*"  // permite jpg, png, gif, etc.
                                 {...register("urlImgCancion", {

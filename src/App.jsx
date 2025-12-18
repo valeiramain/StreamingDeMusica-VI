@@ -54,7 +54,7 @@ function App() {
         <Route path='/canciones' element={<CatalogoCanciones></CatalogoCanciones>} />
         <Route path='/login' element={<Login setUsuarioLogueado={setUsuarioLogueado}></Login>} />
 
-        <Route path='/administrador' element={<Administrador usuarioLogueado={usuarioLogueado}></Administrador>} />
+        <Route path='/administrador' element={<Administrador usuarioLogueado={usuarioLogueado} canciones={canciones}></Administrador>} />
         <Route path='/administrador/crear' element={<FormularioCancion titulo={'Cargar Canción'} canciones={canciones} crearCancion={crearCancion}></FormularioCancion>} />
         <Route path='/administrador/editar' element={<FormularioCancion></FormularioCancion>} />
 
