@@ -1,6 +1,8 @@
 import { Button, Col, Row, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
+
 
 const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
     const {
@@ -11,23 +13,12 @@ const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
         reset,
     } = useForm();
 
+    const navegacion = useNavigate()
+
     const onSubmit = (data) => {
-        console.log(data);
-
-        if (titulo === "Crear Canción") {
-            //agreego la logica de CREAR CANCION
-
+        if (titulo === "Cargar Canción") {
             // verificar que la CANCION Y ARTISTA no este repetida
-            const cancionBuscada = canciones.find(
-                (cancion) =>
-                    // 1. Compara el nombre de la canción (limpio y minúsculas)
-                    cancion.nombreCancion.toLowerCase() ===
-                    data.nombreCancion.toLowerCase().trim() &&
-                    // 2. Compara el artista (limpio y minúsculas)
-                    cancion.artistaGrupo.toLowerCase() ===
-                    data.artistaGrupo.toLowerCase().trim()
-            );
-            console.log(cancionBuscada);
+            const cancionBuscada = canciones.find((cancion) => (cancion.nombreCancion.toLowerCase() === data.nombreCancion.toLowerCase().trim()) && (cancion.artistaGrupo.toLowerCase() ===data.artistaGrupo.toLowerCase().trim()));
 
             if (cancionBuscada) {
                 Swal.fire({
@@ -35,7 +26,6 @@ const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
                     text: `La Canción ${data.nombreCancion} ya existe.`,
                     icon: "error",
                 });
-                reset();
                 return;
             } else {
                 crearCancion(data);
@@ -46,13 +36,15 @@ const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
                 });
                 reset();
             }
+        }else{
+            //EDITAR
+            console.log('editar canción')
         }
     };
 
     return (
         <main className="container mb-3">
             <h1 className="py-3 text-warning text-center">
-                {" "}
                 <i className="bi bi-music-note-list"></i> {titulo}
             </h1>
 
@@ -330,7 +322,6 @@ const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
 
                 <div className="text-center py-3">
                     <Button variant="outline-warning px-5" type="submit">
-                        {" "}
                         Enviar
                     </Button>
                 </div>

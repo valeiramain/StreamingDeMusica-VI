@@ -9,7 +9,7 @@ const Administrador = ({ canciones,borrarCancion }) => {
                 <Link className='btn btn-outline-light px-5' to={'/administrador/crear'}>Crear</Link>
             </section>
             <section className="shadow-light">
-                <Table striped bordered hover resopnsive>
+                <Table striped bordered hover responsive>
                     <thead className="text-center">
                         <tr>
                             <th className="text-warning">#</th>
@@ -18,7 +18,7 @@ const Administrador = ({ canciones,borrarCancion }) => {
                             <th className="text-warning">Artista/Grupo</th>
                             <th className="text-warning">Categoría</th>
                             <th className="text-warning">Duración</th>
-                            <th className="text-warning"><i class="bi bi-play-btn"></i></th>
+                            <th className="text-warning"><i className="bi bi-play-btn"></i></th>
                             <th className="text-warning">Acciones</th>
                         </tr>
                     </thead>

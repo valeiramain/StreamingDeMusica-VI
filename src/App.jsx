@@ -55,7 +55,7 @@ function App() {
         <Route path='/login' element={<Login setUsuarioLogueado={setUsuarioLogueado}></Login>} />
 
         <Route path='/administrador' element={<Administrador usuarioLogueado={usuarioLogueado}></Administrador>} />
-        <Route path='/administrador/crear' element={<FormularioCancion titulo={'Cargar Cancion'} crearCancion={crearCancion}></FormularioCancion>} />
+        <Route path='/administrador/crear' element={<FormularioCancion titulo={'Cargar Canción'} canciones={canciones} crearCancion={crearCancion}></FormularioCancion>} />
         <Route path='/administrador/editar' element={<FormularioCancion></FormularioCancion>} />
 
         {/* error404 va siempre al final */}
