@@ -7,7 +7,7 @@ const Administrador = ({ canciones }) => {
         <main className='container my-4'>
             <section className='d-flex justify-content-around align-items-center container shadow-yellow py-3 my-3'>
                 <h1>Administrar Canciones</h1>
-                <Link className='btn btn-outline-light px-5' to={'/administrador/crear'}>Crear</Link>
+                <Link className='btn btn-outline-warning px-5' to={'/administrador/crear'}>Crear</Link>
             </section>
             <section className="shadow-light">
                 <Table striped bordered hover responsive>

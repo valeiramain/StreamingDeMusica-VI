@@ -4,16 +4,15 @@ import { Link } from "react-router";
 import Swal from "sweetalert2";
 
 const ItemTablaCanciones = ({ cancion, fila }) => {
-    console.log('en item table')
-    console.log(cancion.urlImgCancion)
 
-    const eliminarCancion = ()=>{
+    const eliminarCancion = () => {
         console.log('eliminar cancion')
     }
+
     return (
         <tr>
             <td className="text-center">{fila}</td>
-            {/* <td className="text-center">{cancion.urlImgCancion}</td> */}
+            <td className="text-center">foto portada</td>
             <td className="text-center">{cancion.nombreCancion}</td>
             <td className="text-center d-none d-md-table-cell">{cancion.nombreAlbum}</td>
             <td className="text-center">{cancion.artistaGrupo}</td>

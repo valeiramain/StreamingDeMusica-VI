@@ -38,7 +38,7 @@ const CatalogoCanciones = () => {
                 <Row xs={2} md={5} className="g-4">
                     {images.map((img, idx) => (
                         <Col key={idx}>
-                            <Card className="text-center border-0 shadow-light">
+                            <Card className="text-center border-0">
                                 <Card.Img
                                     variant="top"
                                     src={img}

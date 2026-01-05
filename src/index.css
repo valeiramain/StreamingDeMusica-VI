@@ -37,13 +37,22 @@
   object-fit: cover;
 }
 
+/* imagen circular de artistas populares */
 .img-circular {
   width: 100px;
   height: 100px;
   object-fit: cover;
   border-radius: 50%;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); 
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
+.img-circular:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 1);
+}
+
+/* imagen que se muestra en ventana login */
 .imgLogin {
   height: 300px;
   object-fit: contain;
