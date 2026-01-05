@@ -21,15 +21,7 @@ function App() {
   const cancionesLocalStorage = JSON.parse(localStorage.getItem('cancionesKey')) || []
   const [canciones, setCanciones] = useState(cancionesLocalStorage)
 
-  //funciones del administrador
-  const crearCancion = (nuevaCancion)=>{
-//crear ID y agregarlo al objeto
-    nuevaCancion.id = crypto.randomUUID()
-     // agrego el nuevo servicio al array que existe
-    setCanciones([...canciones, nuevaCancion])
-  }
-
-
+  
   useEffect(() => {
     // cuando cambia el login guardar el dato 
     sessionStorage.setItem('usuarioKey', JSON.stringify(usuarioLogueado))
@@ -39,6 +31,14 @@ function App() {
   useEffect(() => {
     localStorage.setItem('cancionesKey', JSON.stringify(canciones))
   }, [canciones])
+
+ //funciones del administrador: objeto que devuelve react-hook-form
+  const crearCancion = (nuevaCancion) => {
+    //crear ID y agregarlo al objeto
+    nuevaCancion.id = crypto.randomUUID()
+    // agrego el nuevo servicio al array que existe
+    setCanciones([...canciones, nuevaCancion])
+  }
 
 
   return (
