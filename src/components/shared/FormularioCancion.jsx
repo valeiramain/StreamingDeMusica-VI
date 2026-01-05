@@ -1,19 +1,43 @@
+import { useEffect, useState } from "react";
 import { Button, Col, Row, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import Swal from "sweetalert2";
 
 
-const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
+const FormularioCancion = ({ titulo, crearCancion, editarCancion, buscarCancion, canciones }) => {
     const {
         register,
         handleSubmit,
         watch,
         formState: { errors },
         reset,
+        setValue
     } = useForm();
-
+    
+    // id pasado en el path. id es un objeto que devuelve useParams
+    const {id} = useParams();
+    console.log(id)
     const navegacion = useNavigate()
+
+    
+    useEffect(()=>{
+        // solo en montaje
+        // EDITAR cancion, busco el objeto para mostrar en el formulario
+        if (titulo === 'Editar Canción') {
+            const cancionBuscada = buscarCancion(id)
+            console.log(cancionBuscada)
+            //react-hook-form agrega el value a un input con set value
+            setValue('anioCancion',cancionBuscada.anioCancion)
+            setValue('artistaGrupo',cancionBuscada.artistaGrupo)
+            setValue('categoriaCancion',cancionBuscada.categoriaCancion)
+            setValue('duracionCancion',cancionBuscada.duracionCancion)
+            setValue('nombreAlbum',cancionBuscada.nombreAlbum)
+            setValue('nombreCancion',cancionBuscada.nombreCancion)
+            setValue('urlCancion',cancionBuscada.urlCancion)
+            setValue('urlImgCancion',cancionBuscada.urlImgCancion)
+        }
+    }, [])
 
     const onSubmit = (data) => {
         if (titulo === "Cargar Canción") {
@@ -37,8 +61,16 @@ const FormularioCancion = ({ titulo, crearCancion, canciones }) => {
                 reset();
             }
         }else{
-            //EDITAR
-            console.log('editar canción')
+            //editar cancion
+            editarCancion(id,data)
+            Swal.fire({
+                title: "Canción Editada!",
+                text: `La Canción ${data.nombreCancion} fue editada correctamente.`,
+                icon: "success"
+            });
+
+            //volver a pagina del administrador
+            navegacion('/administrador')
         }
     };
 
