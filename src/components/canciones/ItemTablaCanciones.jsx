@@ -12,7 +12,13 @@ const ItemTablaCanciones = ({ cancion, fila }) => {
     return (
         <tr>
             <td className="text-center">{fila}</td>
-            <td className="text-center">foto portada</td>
+            <td className="text-center d-none d-md-table-cell">
+                <img
+                    src={cancion.urlImgCancion}
+                    alt="Imagen canción"
+                    className="imgTablaCanciones"
+                />
+            </td>
             <td className="text-center">{cancion.nombreCancion}</td>
             <td className="text-center d-none d-md-table-cell">{cancion.nombreAlbum}</td>
             <td className="text-center">{cancion.artistaGrupo}</td>
